@@ -1,0 +1,19 @@
+# 内容分类: common, qiu, yang, 或 random (随机选择)
+catalog: "random"
+
+# 允许机器人自动回复的房间 ID 列表
+# 留空则在所有房间都回复
+# 示例:
+# allowed_rooms:
+#   - "!abc123:example.com"
+#   - "!def456:example.com"
+allowed_rooms: []
+
+# 自动回复的用户白名单 (Matrix 用户 ID)
+# 只有在白名单中的用户发消息时才会自动回复
+# 示例:
+# whitelist:
+#   - "@alice:example.com"
+#   - "@bob:example.com"
+whitelist: 
+    - ""
