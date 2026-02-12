@@ -5,7 +5,7 @@ from typing import Type
 
 from maubot import Plugin, MessageEvent
 from maubot.handlers import event
-from mautrix.types import EventType, MessageType
+from mautrix.types import EventType, MessageType, TextMessageEventContent
 from mautrix.util.config import BaseProxyConfig, ConfigUpdateHelper
 
 
@@ -62,7 +62,11 @@ class Matrix258Bot(Plugin):
             self.log.warning(f"Failed to fetch from API: {e}")
             text = "获取内容失败，请稍后再试"
 
-        await evt.reply(text)
+        content = TextMessageEventContent(msgtype=MessageType.TEXT, body=text)
+        content.set_reply(evt)
+        content.format = None
+        content.formatted_body = None
+        await self.client.send_message(evt.room_id, content)
 
     @classmethod
     def get_config_class(cls) -> Type[BaseProxyConfig]:
