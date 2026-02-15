@@ -1,0 +1,1 @@
+7z a -tzip -mx=9 matrix258bot.mbp maubot.yaml base-config.yaml matrix258bot/
