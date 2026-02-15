@@ -1,0 +1,38 @@
+name: Auto Release with Timestamp
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get current time
+        id: date
+        run: echo "now=$(date +'%Y%m%d-%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Install 7-Zip
+        run: sudo apt-get install -y p7zip-full
+
+      - name: Package MBP file
+        run: |
+          7z a -tzip -mx=9 matrix258bot.mbp maubot.yaml base-config.yaml matrix258bot/
+
+      - name: Create Release and Upload
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "release-${{ steps.date.outputs.now }}"
+          name: "Auto Release ${{ steps.date.outputs.now }}"
+          files: matrix258bot.mbp
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
